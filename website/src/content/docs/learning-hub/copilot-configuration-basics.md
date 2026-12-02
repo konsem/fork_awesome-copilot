@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-02
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -686,6 +686,17 @@ Use `/diagnose` when a session is behaving unexpectedly — it inspects session 
 **Voice dictation** *(v1.0.81+)*: Press **Ctrl+Space** to toggle voice dictation on or off, letting you speak a prompt instead of typing it.
 
 **Worktree switch reliability (v1.0.82+)**: If you start typing a new message while `/worktree` or `/move` is preparing a worktree switch, that message is no longer dropped when the switch completes.
+
+**Session and prompt quality-of-life (v1.0.119)**:
+
+- **Automatic session resume**: In terminals that support the Program Resume Protocol (OSC 7577), saved local sessions resume automatically when the terminal restarts.
+- **Change session directory tool**: Enable it in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
+- **Recover canceled prompts**: Press **Up** to recall prompts you submitted and then canceled with **Ctrl+C** before they were sent, newest first.
+- **Faster `/settings`**: Press **Esc** to close `/settings` after saving without waiting for MCP servers to reconnect; `/mcp` shows which servers are restarting.
+- **Concise transcript**: Tool calls awaiting approval are now shown as such, and sub-agent or tool calls interrupted with Ctrl+C show as cancelled rather than failed.
+- **AI credit limits in ACP mode**: `--max-ai-credits` is honored, so the session stops sending model requests once the limit is reached.
+- **Assisted Permissions**: No longer auto-approves actions that match an explicit enterprise `permissions.ask` rule, and can skip confirmation for eligible local commits containing only changes made by Copilot's file tools in the current session.
+- **Plugin updates**: Updates report which plugins changed and which were already up to date.
 
 The `/ask` command lets you ask a quick question without affecting your conversation history. The current session context is preserved, so you can use it for one-off lookups without derailing an ongoing task. Responses are rendered as full markdown, including tables and formatted links:
 
