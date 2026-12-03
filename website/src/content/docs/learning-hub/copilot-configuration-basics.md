@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-03
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -724,6 +724,16 @@ The `/usage` command displays session metrics such as the number of tokens consu
 ```
 /limits predict
 ```
+
+**Recent CLI additions (v1.0.116–v1.0.120)**:
+
+- **Change session directory tool** *(v1.0.119+)*: Enable it in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
+- **Resume on terminal restart** *(v1.0.119+)*: Terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when they restart.
+- **Explicit tool exposure for custom agents**: Custom agents can opt in to specific tools rather than inheriting all of them.
+- **Sandbox CA certificates**: Set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings to trust custom CA certificates for sandboxed commands behind TLS-intercepting proxies.
+- **Extension flags** *(v1.0.120+)*: Use the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start. User-installed extensions can be approved once for all repositories or only for folders under the current location's parent.
+- **Blind model evaluations** *(v1.0.120+)*: Combine `--blind` with `--model` to hide the selected model in the terminal.
+- **Concise transcript only** *(v1.0.120+)*: The classic interactive transcript option has been removed; the concise transcript is always used.
 
 The `/compact` command summarizes the conversation history to free up context window space while preserving the thread of the conversation. Use it when your context is getting full but you do not want to start a fresh session:
 
